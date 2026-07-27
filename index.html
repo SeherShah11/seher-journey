@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seher's Journey ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --blush: #F8E8EE;
+      --lavender: #E8D5F5;
+      --mint: #D4F0F0;
+      --peach: #FFF2D6;
+      --pink: #FDE2E4;
+      --rose: #F5C6D0;
+      --lilac: #DCC8F0;
+      --sage: #C8E6C9;
+      --text: #5D4A5E;
+      --text-light: #8A7A8B;
+      --white: #FFFEFF;
+      --shadow: rgba(180, 140, 170, 0.15);
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #FDF6F0 0%, #F8E8EE 50%, #F0E6F6 100%);
+      min-height: 100vh;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* Floating butterflies background */
+    .butterflies-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .butterfly-bg {
+      position: absolute;
+      font-size: 24px;
+      opacity: 0.2;
+      animation: floatBg 20s infinite linear;
+    }
+
+    @keyframes floatBg {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 0.15; }
+      25% { transform: translate(100px, -50px) rotate(10deg); opacity: 0.25; }
+      50% { transform: translate(200px, 0) rotate(-5deg); opacity: 0.15; }
+      75% { transform: translate(100px, 50px) rotate(8deg); opacity: 0.25; }
+      100% { transform: translate(0, 0) rotate(0deg); opacity: 0.15; }
+    }
+
+    .app-container {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      padding: 20px 0 10px;
+      position: relative;
+    }
+
+    .header-decor {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .header-decor .decor {
+      font-size: 28px;
+      opacity: 0.6;
+    }
+
+    .brand {
+      font-family: 'Dancing Script', cursive;
+      font-size: 42px;
+      background: linear-gradient(135deg, #D486B8, #B8A0D4, #86C8C8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+    }
+
+    .brand-s {
+      display: inline-block;
+      font-family: 'Dancing Script', cursive;
+      font-size: 56px;
+      background: linear-gradient(135deg, #E8A0C0, #C8A8E8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .brand-11 {
+      display: inline-block;
+      font-family: 'Dancing Script', cursive;
+      font-size: 32px;
+      background: linear-gradient(135deg, #A8D8D8, #E8A0C0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 0 4px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-light);
+      letter-spacing: 2px;
+      margin-top: 2px;
+    }
+
+    /* Navigation */
+    .nav {
+      display: flex;
+      gap: 6px;
+      margin: 16px 0 20px;
+      background: var(--white);
+      border-radius: 20px;
+      padding: 6px;
+      box-shadow: 0 4px 20px var(--shadow);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-btn {
+      flex: 1;
+      min-width: 70px;
+      padding: 10px 12px;
+      border: none;
+      background: transparent;
+      border-radius: 16px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .nav-btn:hover {
+      background: var(--blush);
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--lavender), var(--blush));
+      color: var(--text);
+      box-shadow: 0 2px 10px var(--shadow);
+    }
+
+    .nav-btn .icon {
+      font-size: 18px;
+    }
+
+    /* Sections */
+    .section {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 20px var(--shadow);
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    .card-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 24px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title .emoji {
+      font-size: 22px;
+    }
+
+    /* Greeting */
+    .greeting-card {
+      background: linear-gradient(135deg, #F8E8EE, #E8D5F5, #D4F0F0);
+      text-align: center;
+      padding: 24px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .greeting-card::before {
+      content: '🦋';
+      position: absolute;
+      top: -10px;
+      right: -5px;
+      font-size: 60px;
+      opacity: 0.15;
+      transform: rotate(15deg);
+    }
+
+    .greeting-card::after {
+      content: '🦋';
+      position: absolute;
+      bottom: -10px;
+      left: -5px;
+      font-size: 50px;
+      opacity: 0.12;
+      transform: rotate(-20deg);
+    }
+
+    .greeting {
+      font-family: 'Dancing Script', cursive;
+      font-size: 32px;
+      margin-bottom: 4px;
+    }
+
+    .greeting-sub {
+      font-size: 14px;
+      color: var(--text-light);
+    }
+
+    .date-display {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-top: 8px;
+    }
+
+    /* Checklist */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      background: #FDF8FA;
+      border-radius: 14px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .check-item:hover {
+      background: var(--blush);
+    }
+
+    .check-item.done {
+      background: #E8F5E9;
+      text-decoration: line-through;
+      color: #7CB342;
+    }
+
+    .check-item input[type="checkbox"] {
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border: 2px solid #D4A0C0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .check-item input[type="checkbox"]:checked {
+      background: #A8D8A8;
+      border-color: #8BC78B;
+    }
+
+    .check-item input[type="checkbox"]:checked::after {
+      content: '✓';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .check-item .label {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .check-item .check-emoji {
+      font-size: 18px;
+    }
+
+    /* Progress bars */
+    .progress-section {
+      margin-top: 12px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 4px;
+      color: var(--text-light);
+    }
+
+    .progress-bar-bg {
+      height: 10px;
+      background: #F0E8F0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #D486B8, #B8A0D4, #86C8C8);
+      border-radius: 10px;
+      transition: width 0.5s ease;
+      width: 0%;
+    }
+
+    /* Water tracker */
+    .water-tracker {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .water-cup {
+      width: 40px;
+      height: 48px;
+      border-radius: 8px 8px 4px 4px;
+      border: 2px solid #B8D4E8;
+      background: #F0F8FF;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #8AB8D4;
+    }
+
+    .water-cup.filled {
+      background: #B8D4E8;
+      color: white;
+      border-color: #8AB8D4;
+      box-shadow: 0 2px 8px rgba(138,184,212,0.3);
+    }
+
+    .water-cup:hover {
+      transform: scale(1.05);
+    }
+
+    /* Stats row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, #FDF6F8, #F8F0FA);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-card .num {
+      font-family: 'Dancing Script', cursive;
+      font-size: 28px;
+      color: #D486B8;
+    }
+
+    .stat-card .stat-label {
+      font-size: 11px;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Journal */
+    .journal-input {
+      width: 100%;
+      min-height: 120px;
+      border: 2px solid #F0E8F0;
+      border-radius: 16px;
+      padding: 14px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 14px;
+      resize: vertical;
+      transition: border-color 0.3s;
+      background: #FDFAFC;
+    }
+
+    .journal-input:focus {
+      outline: none;
+      border-color: #D4A0C0;
+    }
+
+    .journal-btn {
+      margin-top: 10px;
+      padding: 10px 28px;
+      border: none;
+      background: linear-gradient(135deg, #D486B8, #B8A0D4);
+      color: white;
+      border-radius: 14px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .journal-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(180, 140, 170, 0.3);
+    }
+
+    .journal-entries {
+      margin-top: 14px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .journal-entry {
+      background: #FDF8FA;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      border-left: 3px solid #D4A0C0;
+    }
+
+    .journal-entry .date {
+      font-size: 11px;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+
+    .journal-entry .text {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .journal-entry .delete-entry {
+      float: right;
+      border: none;
+      background: transparent;
+      color: #D4A0C0;
+      cursor: pointer;
+      font-size: 16px;
+      opacity: 0.5;
+      transition: opacity 0.3s;
+    }
+
+    .journal-entry .delete-entry:hover {
+      opacity: 1;
+    }
+
+    /* English & Motivation */
+    .affirmation-display {
+      text-align: center;
+      padding: 24px 16px;
+      background: linear-gradient(135deg, #FFF2D6, #FDE2E4);
+      border-radius: 20px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .affirmation-display .quote-mark {
+      font-size: 40px;
+      opacity: 0.2;
+      font-family: 'Dancing Script', cursive;
+      line-height: 1;
+    }
+
+    .affirmation-display .quote-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 24px;
+      color: var(--text);
+      margin: 8px 0;
+      line-height: 1.5;
+    }
+
+    .affirmation-display .quote-author {
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    .affirmation-display .refresh-btn {
+      margin-top: 12px;
+      padding: 8px 20px;
+      border: 2px solid #D4A0C0;
+      background: transparent;
+      border-radius: 12px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 13px;
+      color: #D486B8;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+
+    .affirmation-display .refresh-btn:hover {
+      background: #D4A0C0;
+      color: white;
+    }
+
+    .topic-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .topic-chip {
+      padding: 6px 16px;
+      border-radius: 20px;
+      border: none;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: #F0E8F0;
+      color: var(--text);
+    }
+
+    .topic-chip.active {
+      background: #D4A0C0;
+      color: white;
+    }
+
+    .topic-chip:hover {
+      transform: scale(1.05);
+    }
+
+    .content-area {
+      padding: 16px;
+      background: #FDFAFC;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.7;
+      min-height: 100px;
+    }
+
+    .content-area .content-title {
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: #D486B8;
+    }
+
+    /* Recipes */
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .search-row input {
+      flex: 1;
+      padding: 10px 16px;
+      border: 2px solid #F0E8F0;
+      border-radius: 14px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 14px;
+      background: #FDFAFC;
+    }
+
+    .search-row input:focus {
+      outline: none;
+      border-color: #D4A0C0;
+    }
+
+    .search-row button {
+      padding: 10px 20px;
+      border: none;
+      background: linear-gradient(135deg, #D486B8, #B8A0D4);
+      color: white;
+      border-radius: 14px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .search-row button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(180, 140, 170, 0.3);
+    }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .recipe-card {
+      background: #FDFAFC;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px var(--shadow);
+      transition: all 0.3s;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 24px var(--shadow);
+    }
+
+    .recipe-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+    }
+
+    .recipe-card .recipe-info {
+      padding: 12px 14px;
+    }
+
+    .recipe-card .recipe-info .name {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .recipe-card .recipe-info .area {
+      font-size: 11px;
+      color: var(--text-light);
+    }
+
+    /* Recipe modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.3);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: white;
+      border-radius: 24px;
+      padding: 28px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal .close-modal {
+      float: right;
+      border: none;
+      background: transparent;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--text-light);
+    }
+
+    .modal h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .modal .modal-img {
+      width: 100%;
+      max-height: 250px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin: 10px 0;
+    }
+
+    .modal .modal-section {
+      margin: 12px 0;
+    }
+
+    .modal .modal-section h4 {
+      font-size: 15px;
+      color: #D486B8;
+      margin-bottom: 4px;
+    }
+
+    .modal .modal-section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .modal .modal-section ul li {
+      padding: 4px 0;
+      font-size: 13px;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .modal .modal-section ul li::before {
+      content: '•';
+      position: absolute;
+      left: 4px;
+      color: #D4A0C0;
+    }
+
+    .modal .modal-section p {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* Weight tracker */
+    .weight-form {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .weight-form input {
+      width: 100px;
+      padding: 8px 12px;
+      border: 2px solid #F0E8F0;
+      border-radius: 12px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 14px;
+    }
+
+    .weight-form input:focus {
+      outline: none;
+      border-color: #D4A0C0;
+    }
+
+    .weight-form button {
+      padding: 8px 20px;
+      border: none;
+      background: linear-gradient(135deg, #D486B8, #B8A0D4);
+      color: white;
+      border-radius: 12px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .weight-history {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .weight-badge {
+      background: #F0E8F0;
+      border-radius: 12px;
+      padding: 6px 14px;
+      font-size: 13px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .weight-badge .w-date {
+      color: var(--text-light);
+      font-size: 11px;
+    }
+
+    /* 11 theme */
+    .number-11 {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 22px;
+      color: #B8A0D4;
+    }
+
+    .badge-11 {
+      display: inline-block;
+      background: linear-gradient(135deg, #E8D5F5, #D4F0F0);
+      border-radius: 12px;
+      padding: 2px 12px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 18px;
+      color: #8A7A8B;
+    }
+
+    /* S monogram */
+    .s-monogram {
+      display: inline-block;
+      font-family: 'Dancing Script', cursive;
+      font-weight: 700;
+      font-size: 28px;
+      background: linear-gradient(135deg, #D486B8, #B8A0D4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .app-container {
+        padding: 12px 10px 30px;
+      }
+      .brand {
+        font-size: 32px;
+      }
+      .nav-btn {
+        font-size: 11px;
+        padding: 8px 8px;
+        min-width: 60px;
+      }
+      .greeting {
+        font-size: 26px;
+      }
+      .recipe-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .weight-form input {
+        width: 80px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .recipe-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Loading spinner */
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid #F0E8F0;
+      border-top-color: #D4A0C0;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Tips list */
+    .tips-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tip-item {
+      padding: 12px 16px;
+      background: #FDF8FA;
+      border-radius: 14px;
+      border-left: 3px solid #D4A0C0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .tip-item .tip-icon {
+      margin-right: 8px;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E0D0E0;
+      border-radius: 10px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 30px 16px;
+      color: var(--text-light);
+      font-size: 14px;
+    }
+
+    .empty-state .big-emoji {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .habit-streak {
+      display: flex;
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    .streak-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #F0E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+    }
+
+    .streak-dot.active {
+      background: #A8D8A8;
+      color: white;
+    }
+
+    /* Confetti */
+    .confetti-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 200;
+      overflow: hidden;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-10px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    .water-amount {
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-light);
+      margin-bottom: 8px;
+    }
+
+    .strength-exercise {
+      margin-top: 12px;
+      padding: 12px;
+      background: #FDF8FA;
+      border-radius: 14px;
+    }
+
+    .strength-exercise .ex-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="butterflies-bg" id="butterfliesBg"></div>
+<div class="confetti-container" id="confettiContainer"></div>
+
+<div class="app-container">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-decor">
+      <span class="decor">🦋</span>
+      <span class="brand">
+        <span class="brand-s">S</span>eher's
+        <span class="brand-11">11</span>
+        Journey
+      </span>
+      <span class="decor">🦋</span>
+    </div>
+    <div class="subtitle">✨ Every step forward counts ✨</div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="nav" id="mainNav">
+    <button class="nav-btn active" data-section="dashboard">
+      <span class="icon">🌸</span> Dashboard
+    </button>
+    <button class="nav-btn" data-section="journal">
+      <span class="icon">📝</span> Journal
+    </button>
+    <button class="nav-btn" data-section="english">
+      <span class="icon">💬</span> English &amp; Confidence
+    </button>
+    <button class="nav-btn" data-section="recipes">
+      <span class="icon">🥗</span> Recipes &amp; Tips
+    </button>
+  </nav>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section class="section active" id="section-dashboard">
+
+    <!-- Greeting -->
+    <div class="card greeting-card">
+      <div class="greeting" id="greetingText">Good Morning, Seher! 🌸</div>
+      <div class="greeting-sub">Your journey to a healthier, confident you starts today.</div>
+      <div class="date-display" id="dateDisplay"></div>
+      <div style="margin-top:8px;font-size:13px;color:var(--text-light)">
+        <span class="badge-11">✨ Day <span id="dayCount">1</span> of 60 ✨</span>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="num" id="displayWeight">70</div>
+        <div class="stat-label">Current Weight</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" id="displayGoal">63</div>
+        <div class="stat-label">Goal Weight</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" id="displayLost">--</div>
+        <div class="stat-label">Lost So Far</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" id="streakDisplay">0</div>
+        <div class="stat-label">Day Streak 🔥</div>
+      </div>
+    </div>
+
+    <!-- Daily Non-Negotiables -->
+    <div class="card">
+      <div class="card-title"><span class="emoji">✅</span> Daily Non-Negotiables</div>
+      <div class="checklist" id="dailyChecklist"></div>
+      <div class="progress-section">
+        <div class="progress-label">
+          <span>Today's Progress</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <div class="habit-streak" id="streakDots"></div>
+    </div>
+
+    <!-- Water Tracker -->
+    <div class="card">
+      <div class="card-title"><span class="emoji">💧</span> Water Intake</div>
+      <div class="water-amount" id="waterAmount">0 ml / 2500 ml</div>
+      <div class="water-tracker" id="waterTracker"></div>
+      <div class="progress-section">
+        <div class="progress-label">
+          <span>Water Progress</span>
+          <span id="waterPercent">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="waterFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Weight Tracker -->
+    <div class="card">
+      <div class="card-title"><span class="emoji">⚖️</span> Weight Tracker</div>
+      <div class="weight-form">
+        <span>Log weight:</span>
+        <input type="number" id="weightInput" placeholder="kg" step="0.1" value="70" />
+        <button onclick="logWeight()">Log</button>
+      </div>
+      <div class="weight-history" id="weightHistory"></div>
+    </div>
+
+    <!-- Steps -->
+    <div class="card">
+      <div class="card-title"><span class="emoji">🚶</span> Daily Steps</div>
+      <div class="weight-form">
+        <input type="number" id="stepsInput" placeholder="Steps" />
+        <button onclick="logSteps()">Update</button>
+      </div>
+      <div class="progress-section">
+        <div class="progress-label">
+          <span>Steps</span>
+          <span id="stepsDisplay">0 / 8000</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="stepsFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Strength Exercises -->
+    <div class="card">
+      <div class="card-title"><span class="emoji">💪</span> Strength Training</div>
+      <div class="strength-exercise">
+        <div class="ex-item"><input type="checkbox" onchange="saveStrength()" class="strength-cb" data-ex="squats" /> Squats × 12</div>
+        <div class="ex-item"><input type="checkbox" onchange="saveStrength()" class="strength-cb" data-ex="bridges" /> Glute Bridges × 15</div>
+        <div class="ex-item"><input type="checkbox" onchange="saveStrength()" class="strength-cb" data-ex="pushups" /> Wall Push-ups × 12</div>
+        <div class="ex-item"><input type="checkbox" onchange="saveStrength()" class="strength-cb" data-ex="birdog" /> Bird-dog × 10 each side</div>
+        <div class="ex-item"><input type="checkbox" onchange="saveStrength()" class="strength-cb" data-ex="calves" /> Standing Calf Raises × 15</div>
+        <div class="ex-item"><input type="checkbox" onchange="saveStrength()" class="strength-cb" data-ex="plank" /> Plank 20–30 sec</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ JOURNAL ============ -->
+  <section class="section" id="section-journal">
+    <div class="card">
+      <div class="card-title"><span class="emoji">📝</span> Write Your Thoughts</div>
+      <textarea class="journal-input" id="journalInput" placeholder="How are you feeling today? What did you accomplish? What's on your mind..."></textarea>
+      <button class="journal-btn" onclick="saveJournalEntry()">🌸 Save Entry</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">📖</span> My Journal <span style="font-size:14px;color:var(--text-light)">(<span id="entryCount">0</span> entries)</span></div>
+      <div class="journal-entries" id="journalEntries">
+        <div class="empty-state">
+          <div class="big-emoji">🦋</div>
+          No journal entries yet. Start writing!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ENGLISH & CONFIDENCE ============ -->
+  <section class="section" id="section-english">
+    <!-- Daily Affirmation -->
+    <div class="card">
+      <div class="card-title"><span class="emoji">✨</span> Daily Affirmation</div>
+      <div class="affirmation-display">
+        <div class="quote-mark">"</div>
+        <div class="quote-text" id="affirmationText">You are stronger than you think.</div>
+        <div class="quote-author" id="affirmationAuthor">— Unknown</div>
+        <button class="refresh-btn" onclick="fetchAffirmation()">🔄 New Affirmation</button>
+      </div>
+    </div>
+
+    <!-- Topics -->
+    <div class="card">
+      <div class="card-title"><span class="emoji">💬</span> English Speaking &amp; Confidence</div>
+      <div class="topic-list" id="topicList"></div>
+      <div class="content-area" id="englishContent">
+        <div class="empty-state">
+          <div class="big-emoji">🌼</div>
+          Select a topic to read
+        </div>
+      </div>
+    </div>
+
+    <!-- Motivation from web -->
+    <div class="card">
+      <div class="card-title"><span class="emoji">🌐</span> Motivation from the Web</div>
+      <div id="webMotivation">
+        <button class="journal-btn" onclick="fetchWebMotivation()">🔄 Fetch Fresh Motivation</button>
+        <div style="margin-top:12px" id="webMotivationContent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RECIPES & TIPS ============ -->
+  <section class="section" id="section-recipes">
+    <!-- Search -->
+    <div class="card">
+      <div class="card-title"><span class="emoji">🔍</span> Find Recipes</div>
+      <div class="search-row">
+        <input type="text" id="recipeSearch" placeholder="Search recipes (e.g., chicken, paneer, salad...)" />
+        <button onclick="searchRecipes()">Search</button>
+      </div>
+      <div style="text-align:center;margin-bottom:10px">
+        <button class="refresh-btn" style="padding:6px 16px;border:2px solid #D4A0C0;background:transparent;border-radius:12px;font-family:'Quicksand',sans-serif;font-size:12px;color:#D486B8;cursor:pointer;font-weight:600" onclick="getRandomRecipe()">🎲 Surprise Me!</button>
+      </div>
+      <div class="recipe-grid" id="recipeGrid">
+        <div class="empty-state" style="grid-column:1/-1">
+          <div class="big-emoji">🥗</div>
+          Search for recipes or get a surprise!
+        </div>
+      </div>
+    </div>
+
+    <!-- PCOS Tips -->
+    <div class="card">
+      <div class="card-title"><span class="emoji">💡</span> PCOS Weight Loss Tips</div>
+      <div class="tips-list" id="tipsList"></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Recipe Modal -->
+<div class="modal-overlay" id="recipeModal">
+  <div class="modal">
+    <button class="close-modal" onclick="closeRecipeModal()">✕</button>
+    <h2 id="modalTitle">Recipe</h2>
+    <img id="modalImage" class="modal-img" src="" alt="" />
+    <div class="modal-section">
+      <h4>🧂 Ingredients</h4>
+      <ul id="modalIngredients"></ul>
+    </div>
+    <div class="modal-section">
+      <h4>📋 Instructions</h4>
+      <p id="modalInstructions"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===========================
+// DATA / STATE
+// ===========================
+const STORAGE_KEY = 'seher_tracker';
+
+const defaultState = {
+  weight: 70,
+  goalWeight: 63,
+  weightHistory: [],
+  waterCups: 0,
+  steps: 0,
+  habits: {},
+  strength: {},
+  journalEntries: [],
+  startDate: new Date().toISOString(),
+  lastActiveDate: null,
+  streak: 0
+};
+
+function getState() {
+  try {
+    const data = localStorage.getItem(STORAGE_KEY);
+    if (data) {
+      const parsed = JSON.parse(data);
+      // Ensure all keys exist
+      const full = { ...defaultState, ...parsed };
+      return full;
+    }
+  } catch(e) {}
+  return { ...defaultState };
+}
+
+function saveState(state) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function getToday() {
+  return new Date().toDateString();
+}
+
+// ===========================
+// HABITS CHECKLIST
+// ===========================
+const HABITS = [
+  { id: 'warm_water', label: '🌞 500–700 ml Warm Water', emoji: '🌞' },
+  { id: 'protein_breakfast', label: '🥚 High-Protein Breakfast', emoji: '🥚' },
+  { id: 'black_coffee', label: '☕ Black Coffee (11 AM)', emoji: '☕' },
+  { id: 'green_tea', label: '🍵 Green Tea (5 PM)', emoji: '🍵' },
+  { id: 'water_goal', label: '💧 2.5–3 L Water', emoji: '💧' },
+  { id: 'steps_goal', label: '🚶 8k–10k Steps', emoji: '🚶' },
+  { id: 'evening_walk', label: '🌆 Evening Walk', emoji: '🌆' },
+  { id: 'protein_meals', label: '🥩 Protein with Every Meal', emoji: '🥩' },
+  { id: 'sleep_early', label: '🌙 Sleep before 11:30 PM', emoji: '🌙' },
+  { id: 'glyciphage', label: '💊 Glyciphage (as prescribed)', emoji: '💊' },
+  { id: 'no_sugar', label: '🍬 No Added Sugar', emoji: '🍬' },
+  { id: 'no_junk', label: '🚫 No Junk / Maida', emoji: '🚫' },
+];
+
+function renderHabits() {
+  const state = getState();
+  const today = getToday();
+  if (!state.habits[today]) {
+    state.habits[today] = {};
+  }
+  const todayHabits = state.habits[today];
+
+  const container = document.getElementById('dailyChecklist');
+  container.innerHTML = '';
+  let doneCount = 0;
+
+  HABITS.forEach(habit => {
+    const isDone = todayHabits[habit.id] || false;
+    if (isDone) doneCount++;
+
+    const div = document.createElement('div');
+    div.className = 'check-item' + (isDone ? ' done' : '');
+    div.innerHTML = `
+      <input type="checkbox" ${isDone ? 'checked' : ''} data-habit="${habit.id}" onchange="toggleHabit('${habit.id}')" />
+      <span class="label">${habit.label}</span>
+    `;
+    container.appendChild(div);
+  });
+
+  const total = HABITS.length;
+  const pct = Math.round((doneCount / total) * 100);
+  document.getElementById('progressPercent').textContent = pct + '%';
+  document.getElementById('progressFill').style.width = pct + '%';
+
+  if (doneCount === total && total > 0) {
+    triggerConfetti();
+  }
+}
+
+function toggleHabit(id) {
+  const state = getState();
+  const today = getToday();
+  if (!state.habits[today]) {
+    state.habits[today] = {};
+  }
+  state.habits[today][id] = !state.habits[today][id];
+  saveState(state);
+  renderHabits();
+  updateStreak();
+}
+
+// ===========================
+// WATER TRACKER (250 ml per cup)
+// ===========================
+const TOTAL_WATER_CUPS = 10; // 10 * 250 = 2500 ml
+
+function renderWater() {
+  const state = getState();
+  const filled = state.waterCups || 0;
+  const container = document.getElementById('waterTracker');
+  container.innerHTML = '';
+
+  for (let i = 0; i < TOTAL_WATER_CUPS; i++) {
+    const cup = document.createElement('div');
+    cup.className = 'water-cup' + (i < filled ? ' filled' : '');
+    cup.textContent = i < filled ? '💧' : '';
+    cup.onclick = () => toggleWater(i);
+    container.appendChild(cup);
+  }
+
+  const ml = filled * 250;
+  const totalMl = TOTAL_WATER_CUPS * 250;
+  document.getElementById('waterAmount').textContent = `${ml} ml / ${totalMl} ml`;
+  const pct = Math.round((ml / totalMl) * 100);
+  document.getElementById('waterPercent').textContent = pct + '%';
+  document.getElementById('waterFill').style.width = pct + '%';
+}
+
+function toggleWater(index) {
+  const state = getState();
+  const current = state.waterCups || 0;
+  if (index < current) {
+    // clicking a filled cup - decrease
+    state.waterCups = index;
+  } else if (index === current && current < TOTAL_WATER_CUPS) {
+    state.waterCups = current + 1;
+  }
+  saveState(state);
+  renderWater();
+}
+
+// ===========================
+// WEIGHT TRACKER
+// ===========================
+function renderWeight() {
+  const state = getState();
+  document.getElementById('displayWeight').textContent = state.weight || 70;
+  document.getElementById('displayGoal').textContent = state.goalWeight || 63;
+  const lost = state.weightHistory.length > 0 ? state.weightHistory[state.weightHistory.length - 1].weight : (state.weight || 70);
+  const diff = (state.weight || 70) - (state.goalWeight || 63);
+  document.getElementById('displayLost').textContent = diff > 0 ? diff.toFixed(1) + ' kg' : '✨ Goal!';
+
+  const history = document.getElementById('weightHistory');
+  history.innerHTML = '';
+  if (state.weightHistory && state.weightHistory.length > 0) {
+    state.weightHistory.slice().reverse().forEach(w => {
+      const badge = document.createElement('div');
+      badge.className = 'weight-badge';
+      const d = new Date(w.date);
+      const dateStr = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+      badge.innerHTML = `<span class="w-date">${dateStr}</span> ${w.weight} kg`;
+      history.appendChild(badge);
+    });
+  }
+}
+
+function logWeight() {
+  const input = document.getElementById('weightInput');
+  const val = parseFloat(input.value);
+  if (!val || val < 30 || val > 200) {
+    alert('Please enter a valid weight (30–200 kg)');
+    return;
+  }
+  const state = getState();
+  state.weight = val;
+  if (!state.weightHistory) state.weightHistory = [];
+  state.weightHistory.push({ weight: val, date: new Date().toISOString() });
+  saveState(state);
+  renderWeight();
+  input.value = val;
+  triggerConfetti();
+}
+
+// ===========================
+// STEPS
+// ===========================
+function renderSteps() {
+  const state = getState();
+  const steps = state.steps || 0;
+  const goal = 8000;
+  document.getElementById('stepsDisplay').textContent = `${steps} / ${goal}`;
+  const pct = Math.min(100, Math.round((steps / goal) * 100));
+  document.getElementById('stepsFill').style.width = pct + '%';
+}
+
+function logSteps() {
+  const input = document.getElementById('stepsInput');
+  const val = parseInt(input.value);
+  if (!val || val < 0 || val > 100000) {
+    alert('Please enter valid steps');
+    return;
+  }
+  const state = getState();
+  state.steps = val;
+  saveState(state);
+  renderSteps();
+  input.value = '';
+}
+
+// ===========================
+// STRENGTH
+// ===========================
+function renderStrength() {
+  const state = getState();
+  const today = getToday();
+  if (!state.strength) state.strength = {};
+  if (!state.strength[today]) state.strength[today] = {};
+
+  document.querySelectorAll('.strength-cb').forEach(cb => {
+    const ex = cb.dataset.ex;
+    cb.checked = state.strength[today][ex] || false;
+  });
+}
+
+function saveStrength() {
+  const state = getState();
+  const today = getToday();
+  if (!state.strength) state.strength = {};
+  if (!state.strength[today]) state.strength[today] = {};
+
+  document.querySelectorAll('.strength-cb').forEach(cb => {
+    const ex = cb.dataset.ex;
+    state.strength[today][ex] = cb.checked;
+  });
+  saveState(state);
+}
+
+// ===========================
+// STREAK
+// ===========================
+function updateStreak() {
+  const state = getState();
+  const today = getToday();
+
+  // Check if all habits done today
+  const todayHabits = state.habits[today] || {};
+  const allDone = HABITS.every(h => todayHabits[h.id]);
+
+  if (allDone) {
+    // Calculate streak based on consecutive days with all habits done
+    let streak = 0;
+    const d = new Date();
+    while (true) {
+      const dateStr = d.toDateString();
+      const habits = state.habits[dateStr];
+      if (habits && HABITS.every(h => habits[h.id])) {
+        streak++;
+        d.setDate(d.getDate() - 1);
+      } else {
+        break;
+      }
+    }
+    state.streak = streak;
+    saveState(state);
+  }
+
+  document.getElementById('streakDisplay').textContent = state.streak || 0;
+
+  // Show streak dots (last 7 days)
+  const dots = document.getElementById('streakDots');
+  dots.innerHTML = '';
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    const dateStr = d.toDateString();
+    const habits = state.habits[dateStr];
+    const done = habits && HABITS.every(h => habits[h.id]);
+    const dot = document.createElement('div');
+    dot.className = 'streak-dot' + (done ? ' active' : '');
+    dot.title = d.toLocaleDateString('en-IN', { weekday: 'short' });
+    dot.textContent = done ? '✓' : '';
+    dots.appendChild(dot);
+  }
+}
+
+// ===========================
+// DAY COUNT
+// ===========================
+function updateDayCount() {
+  const state = getState();
+  const start = state.startDate ? new Date(state.startDate) : new Date();
+  const now = new Date();
+  const diff = Math.floor((now - start) / (1000 * 60 * 60 * 24)) + 1;
+  document.getElementById('dayCount').textContent = Math.min(diff, 60);
+}
+
+// ===========================
+// GREETING
+// ===========================
+function updateGreeting() {
+  const hour = new Date().getHours();
+  let greeting = 'Good Evening';
+  if (hour < 12) greeting = 'Good Morning';
+  else if (hour < 17) greeting = 'Good Afternoon';
+  document.getElementById('greetingText').textContent = `${greeting}, Seher! 🌸`;
+
+  const now = new Date();
+  const opts = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+  document.getElementById('dateDisplay').textContent = now.toLocaleDateString('en-IN', opts);
+}
+
+// ===========================
+// JOURNAL
+// ===========================
+function renderJournal() {
+  const state = getState();
+  const entries = state.journalEntries || [];
+  document.getElementById('entryCount').textContent = entries.length;
+
+  const container = document.getElementById('journalEntries');
+  if (entries.length === 0) {
+    container.innerHTML = `<div class="empty-state"><div class="big-emoji">🦋</div>No journal entries yet. Start writing!</div>`;
+    return;
+  }
+
+  container.innerHTML = '';
+  entries.slice().reverse().forEach((entry, idx) => {
+    const div = document.createElement('div');
+    div.className = 'journal-entry';
+    const d = new Date(entry.date);
+    const dateStr = d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    div.innerHTML = `
+      <button class="delete-entry" onclick="deleteJournalEntry(${entries.length - 1 - idx})">✕</button>
+      <div class="date">${dateStr}</div>
+      <div class="text">${escapeHtml(entry.text)}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function saveJournalEntry() {
+  const input = document.getElementById('journalInput');
+  const text = input.value.trim();
+  if (!text) {
+    alert('Please write something before saving.');
+    return;
+  }
+
+  const state = getState();
+  if (!state.journalEntries) state.journalEntries = [];
+  state.journalEntries.push({ text, date: new Date().toISOString() });
+  saveState(state);
+  input.value = '';
+  renderJournal();
+  triggerConfetti();
+}
+
+function deleteJournalEntry(index) {
+  const state = getState();
+  if (!state.journalEntries) state.journalEntries = [];
+  state.journalEntries.splice(index, 1);
+  saveState(state);
+  renderJournal();
+}
+
+// ===========================
+// ENGLISH & MOTIVATION
+// ===========================
+const TOPICS = [
+  {
+    id: 'self_intro',
+    title: '🌟 Self Introduction',
+    content: `<strong>Practice this:</strong><br><br>
+    "Hi, I'm Seher Shah. I'm 23 years old and I'm on a journey to become the healthiest and most confident version of myself. I love learning new things, staying active, and pushing my limits every day."<br><br>
+    <strong>Tips:</strong><br>
+    • Speak slowly and clearly<br>
+    • Make eye contact (even with yourself in the mirror)<br>
+    • Smile while you speak — it makes your voice warmer<br>
+    • Record yourself and listen back<br><br>
+    <strong>Confidence Affirmation:</strong> "My voice matters. Every word I speak adds value to the world."`
+  },
+  {
+    id: 'daily_talk',
+    title: '🗣️ Daily Talk Topics',
+    content: `<strong>Talk about your day:</strong><br><br>
+    "Today I went for a walk and drank all my water. I feel proud of myself for staying consistent."<br><br>
+    <strong>Practice talking about:</strong><br>
+    • Your health journey 🌸<br>
+    • What you learned today 📖<br>
+    • Something you're grateful for 🙏<br>
+    • A challenge you faced 💪<br>
+    • Your goals and dreams ✨<br><br>
+    <strong>Tip:</strong> Describe things in detail. Instead of "I ate food", say "I had a delicious protein-rich breakfast with eggs and vegetables."`
+  },
+  {
+    id: 'positive_affirmations',
+    title: '🌼 Positive Affirmations',
+    content: `<strong>Repeat these aloud every day:</strong><br><br>
+    🌸 "I am worthy of love, success, and happiness."<br>
+    💪 "I am stronger than my excuses."<br>
+    ✨ "Every day I am becoming a better version of myself."<br>
+    🌟 "I am confident, capable, and courageous."<br>
+    🦋 "I am transforming inside and out."<br>
+    💖 "I speak English with confidence and clarity."<br>
+    🌈 "I trust the process and embrace the journey."<br><br>
+    <strong>Practice:</strong> Stand in front of a mirror and say each one 3 times with full confidence!`
+  },
+  {
+    id: 'grammar_tips',
+    title: '📚 Quick Grammar Tips',
+    content: `<strong>Common mistakes to avoid:</strong><br><br>
+    ❌ "I am go to office" → ✅ "I go to the office"<br>
+    ❌ "She don't like" → ✅ "She doesn't like"<br>
+    ❌ "I have did it" → ✅ "I have done it"<br>
+    ❌ "More better" → ✅ "Better"<br>
+    ❌ "I am having 2 years experience" → ✅ "I have 2 years of experience"<br><br>
+    <strong>Practice:</strong> Pick 3 sentences you say often and write them correctly.<br><br>
+    <strong>Tip:</strong> Read English newspapers, blogs, or books for 10 minutes daily.`
+  },
+  {
+    id: 'vocabulary',
+    title: '📖 Vocabulary Builder',
+    content: `<strong>Words to use in daily conversation:</strong><br><br>
+    🌸 Instead of "happy" → say "delighted", "thrilled", "ecstatic"<br>
+    💪 Instead of "tired" → say "exhausted", "fatigued", "drained"<br>
+    ✨ Instead of "good" → say "excellent", "wonderful", "fantastic"<br>
+    🦋 Instead of "beautiful" → say "gorgeous", "stunning", "radiant"<br>
+    🌟 Instead of "try" → say "attempt", "endeavor", "strive"<br><br>
+    <strong>Challenge:</strong> Use at least 3 new words in conversation today!<br><br>
+    <strong>Tip:</strong> Keep a small notebook for new words you learn each day.`
+  },
+  {
+    id: 'interview_tips',
+    title: '💼 Interview & Work Talk',
+    content: `<strong>Common interview questions to practice:</strong><br><br>
+    <strong>Q:</strong> "Tell me about yourself."<br>
+    <strong>A:</strong> "I'm Seher Shah. I'm a dedicated professional with a passion for [your field]. I believe in continuous learning and I'm always looking for ways to grow."<br><br>
+    <strong>Q:</strong> "What are your strengths?"<br>
+    <strong>A:</strong> "I'm a quick learner, very consistent, and I don't give up easily. I also communicate well with my team."<br><br>
+    <strong>Confidence Tip:</strong> Pause before answering. It shows you're thoughtful. Speak at a steady pace — not too fast, not too slow.`
+  },
+  {
+    id: 'body_language',
+    title: '🧘 Body Language & Confidence',
+    content: `<strong>Your body speaks before your mouth does!</strong><br><br>
+    ✅ Stand tall with shoulders back<br>
+    ✅ Make eye contact<br>
+    ✅ Smile — it makes you approachable<br>
+    ✅ Use hand gestures naturally<br>
+    ✅ Nod while listening<br><br>
+    <strong>The Power Pose:</strong> Before any important conversation, stand like a superhero for 2 minutes. Hands on hips, chest open, chin up. This boosts confidence!<br><br>
+    <strong>Practice:</strong> Record a 1-minute video of yourself talking. Watch it without sound — what does your body say?`
+  }
+];
+
+function renderTopics() {
+  const container = document.getElementById('topicList');
+  container.innerHTML = '';
+  TOPICS.forEach(topic => {
+    const btn = document.createElement('button');
+    btn.className = 'topic-chip';
+    btn.textContent = topic.title;
+    btn.onclick = () => selectTopic(topic.id);
+    container.appendChild(btn);
+  });
+
+  // Show first topic by default
+  if (TOPICS.length > 0) {
+    selectTopic(TOPICS[0].id);
+  }
+}
+
+function selectTopic(id) {
+  document.querySelectorAll('.topic-chip').forEach(chip => chip.classList.remove('active'));
+  const topic = TOPICS.find(t => t.id === id);
+  if (!topic) return;
+
+  // Find the button and mark active
+  document.querySelectorAll('.topic-chip').forEach(chip => {
+    if (chip.textContent === topic.title) chip.classList.add('active');
+  });
+
+  const container = document.getElementById('englishContent');
+  container.innerHTML = `<div class="content-title">${topic.title}</div>${topic.content}`;
+}
+
+// ===========================
+// AFFIRMATIONS API
+// ===========================
+const FALLBACK_AFFIRMATIONS = [
+  { text: "You are stronger than you think.", author: "Unknown" },
+  { text: "Believe you can and you're halfway there.", author: "Theodore Roosevelt" },
+  { text: "Your only limit is your mind.", author: "Unknown" },
+  { text: "She turned her can't into can and her dreams into plans.", author: "Unknown" },
+  { text: "Progress, not perfection.", author: "Unknown" },
+  { text: "You are capable of amazing things.", author: "Unknown" },
+  { text: "Small steps lead to big changes.", author: "Unknown" },
+  { text: "Be stronger than your strongest excuse.", author: "Unknown" },
+  { text: "Every day is a second chance.", author: "Unknown" },
+  { text: "You are worthy of all good things.", author: "Unknown" },
+  { text: "The best time to start was yesterday. The next best time is now.", author: "Unknown" },
+  { text: "Your vibe attracts your tribe.", author: "Unknown" },
+  { text: "Don't stop when you're tired. Stop when you're done.", author: "Unknown" },
+  { text: "You are a work in progress, and that's beautiful.", author: "Unknown" },
+  { text: "Confidence is not 'they will like me'. Confidence is 'I'll be fine if they don't'.", author: "Unknown" },
+];
+
+async function fetchAffirmation() {
+  const textEl = document.getElementById('affirmationText');
+  const authorEl = document.getElementById('affirmationAuthor');
+  textEl.textContent = 'Loading...';
+
+  try {
+    const res = await fetch('https://api.quotable.io/random');
+    if (res.ok) {
+      const data = await res.json();
+      textEl.textContent = data.content;
+      authorEl.textContent = `— ${data.author}`;
+      return;
+    }
+  } catch(e) {}
+
+  // Fallback
+  const pick = FALLBACK_AFFIRMATIONS[Math.floor(Math.random() * FALLBACK_AFFIRMATIONS.length)];
+  textEl.textContent = pick.text;
+  authorEl.textContent = `— ${pick.author}`;
+}
+
+// ===========================
+// WEB MOTIVATION
+// ===========================
+const WEB_MOTIVATION_ARTICLES = [
+  {
+    title: "🌅 The Power of Consistency",
+    content: "Success isn't always about greatness. It's about consistency. Consistent hard work leads to success. Greatness will come. Every morning you wake up and choose your health, you're building a stronger future."
+  },
+  {
+    title: "🦋 Embracing Change",
+    content: "Change is never easy. You might feel uncomfortable, scared, or uncertain. But remember — a butterfly doesn't emerge from its cocoon without struggle. That struggle is what makes its wings strong enough to fly. Your struggle today is building your wings."
+  },
+  {
+    title: "💖 Love Yourself First",
+    content: "The most important relationship you'll ever have is with yourself. Treat yourself with kindness, patience, and love. You are not a project — you are a journey. Celebrate every small win, forgive every small setback, and keep moving forward."
+  },
+  {
+    title: "🌟 Confidence is a Practice",
+    content: "Confidence isn't about being perfect. It's about being okay with not being perfect. It's about showing up, trying anyway, and knowing that your worth isn't defined by a single moment. Every time you speak up, you grow stronger."
+  },
+  {
+    title: "🌿 Healthy Body, Healthy Mind",
+    content: "When you nourish your body with good food, water, and movement, you're also nourishing your mind. The discipline you build in your health journey spills into every area of your life — your work, your relationships, your happiness."
+  },
+  {
+    title: "✨ Your 8-Week Promise",
+    content: "You promised yourself 60 days of consistency. Not perfection — consistency. On the days you feel motivated AND on the days you don't. That promise to yourself is sacred. Keep it. Future you is cheering you on!"
+  }
+];
+
+function fetchWebMotivation() {
+  const container = document.getElementById('webMotivationContent');
+  const pick = WEB_MOTIVATION_ARTICLES[Math.floor(Math.random() * WEB_MOTIVATION_ARTICLES.length)];
+  container.innerHTML = `
+    <div class="content-title">${pick.title}</div>
+    <p style="font-size:14px;line-height:1.7">${pick.content}</p>
+  `;
+}
+
+// Show first on load
+setTimeout(fetchWebMotivation, 100);
+
+// ===========================
+// RECIPES - TheMealDB API
+// ===========================
+async function searchRecipes() {
+  const query = document.getElementById('recipeSearch').value.trim();
+  if (!query) {
+    alert('Please enter a search term');
+    return;
+  }
+
+  const grid = document.getElementById('recipeGrid');
+  grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:20px"><div class="spinner"></div><br>Searching recipes...</div>';
+
+  try {
+    const res = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(query)}`);
+    if (!res.ok) throw new Error('API error');
+    const data = await res.json();
+    if (data.meals) {
+      displayRecipes(data.meals.slice(0, 12));
+    } else {
+      // Try by ingredient
+      const res2 = await fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?i=${encodeURIComponent(query)}`);
+      if (res2.ok) {
+        const data2 = await res2.json();
+        if (data2.meals) {
+          displayRecipes(data2.meals.slice(0, 12));
+          return;
+        }
+      }
+      grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="big-emoji">😅</div>No recipes found. Try a different search!</div>';
+    }
+  } catch(e) {
+    // Fallback: show curated recipes
+    showCuratedRecipes(query);
+  }
+}
+
+async function getRandomRecipe() {
+  const grid = document.getElementById('recipeGrid');
+  grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:20px"><div class="spinner"></div><br>Getting a surprise recipe...</div>';
+
+  try {
+    const res = await fetch('https://www.themealdb.com/api/json/v1/1/random.php');
+    if (res.ok) {
+      const data = await res.json();
+      if (data.meals) {
+        displayRecipes([data.meals[0]]);
+        return;
+      }
+    }
+  } catch(e) {}
+
+  // Fallback
+  const curated = CURATED_RECIPES[Math.floor(Math.random() * CURATED_RECIPES.length)];
+  displayRecipes([curated]);
+}
+
+const CURATED_RECIPES = [
+  {
+    strMeal: "Grilled Chicken Salad",
+    strMealThumb: "https://www.themealdb.com/images/media/meals/uuuyrr1511380046.jpg",
+    strArea: "Healthy",
+    idMeal: "curated_1",
+    strInstructions: "1. Season chicken with salt, pepper, and herbs.\n2. Grill until golden and cooked through.\n3. Chop lettuce, tomatoes, cucumbers.\n4. Slice grilled chicken on top.\n5. Dress with olive oil and lemon juice.",
+    strIngredient1: "Chicken Breast",
+    strIngredient2: "Lettuce",
+    strIngredient3: "Tomato",
+    strIngredient4: "Cucumber",
+    strIngredient5: "Olive Oil",
+    strIngredient6: "Lemon",
+    strMeasure1: "1 piece",
+    strMeasure2: "2 cups",
+    strMeasure3: "1",
+    strMeasure4: "1",
+    strMeasure5: "2 tbsp",
+    strMeasure6: "1 tbsp"
+  },
+  {
+    strMeal: "Paneer Butter Masala (Light)",
+    strMealThumb: "https://www.themealdb.com/images/media/meals/uuuyrr1511380046.jpg",
+    strArea: "Indian",
+    idMeal: "curated_2",
+    strInstructions: "1. Chop paneer into cubes.\n2. Sauté onions, ginger, garlic in minimal oil.\n3. Add tomato puree and spices.\n4. Add paneer and cook for 5 mins.\n5. Finish with a splash of milk instead of cream.",
+    strIngredient1: "Paneer",
+    strIngredient2: "Onion",
+    strIngredient3: "Tomato",
+    strIngredient4: "Ginger",
+    strIngredient5: "Garlic",
+    strIngredient6: "Milk",
+    strMeasure1: "200g",
+    strMeasure2: "1",
+    strMeasure3: "2",
+    strMeasure4: "1 inch",
+    strMeasure5: "3 cloves",
+    strMeasure6: "1/4 cup"
+  },
+  {
+    strMeal: "Moong Dal Chilla",
+    strMealThumb: "https://www.themealdb.com/images/media/meals/uuuyrr1511380046.jpg",
+    strArea: "Indian",
+    idMeal: "curated_3",
+    strInstructions: "1. Soak moong dal for 2 hours.\n2. Grind into smooth batter.\n3. Add chopped onions, green chilies, and coriander.\n4. Pour on hot pan like a crepe.\n5. Cook both sides until golden.\n6. Serve with mint chutney.",
+    strIngredient1: "Moong Dal",
+    strIngredient2: "Onion",
+    strIngredient3: "Green Chili",
+    strIngredient4: "Coriander",
+    strIngredient5: "Salt",
+    strMeasure1: "1 cup",
+    strMeasure2: "1 small",
+    strMeasure3: "1",
+    strMeasure4: "2 tbsp",
+    strMeasure5: "To taste"
+  },
+  {
+    strMeal: "Egg Bhurji (Healthy)",
+    strMealThumb: "https://www.themealdb.com/images/media/meals/uuuyrr1511380046.jpg",
+    strArea: "Indian",
+    idMeal: "curated_4",
+    strInstructions: "1. Whisk 2 eggs with salt and pepper.\n2. Sauté onions, tomatoes, capsicum in a pan.\n3. Pour eggs and scramble.\n4. Garnish with coriander.\n5. Serve with whole wheat toast.",
+    strIngredient1: "Eggs",
+    strIngredient2: "Onion",
+    strIngredient3: "Tomato",
+    strIngredient4: "Capsicum",
+    strIngredient5: "Coriander",
+    strMeasure1: "2",
+    strMeasure2: "1 small",
+    strMeasure3: "1",
+    strMeasure4: "1/4",
+    strMeasure5: "1 tbsp"
+  },
+  {
+    strMeal: "Oats Upma",
+    strMealThumb: "https://www.themealdb.com/images/media/meals/uuuyrr1511380046.jpg",
+    strArea: "Indian",
+    idMeal: "curated_5",
+    strInstructions: "1. Dry roast oats and keep aside.\n2. Sauté mustard seeds, curry leaves, onions, veggies.\n3. Add water and bring to boil.\n4. Add oats and mix.\n5. Cook for 2-3 mins.\n6. Squeeze lemon on top.",
+    strIngredient1: "Oats",
+    strIngredient2: "Onion",
+    strIngredient3: "Mixed Vegetables",
+    strIngredient4: "Mustard Seeds",
+    strIngredient5: "Curry Leaves",
+    strIngredient6: "Lemon",
+    strMeasure1: "1 cup",
+    strMeasure2: "1",
+    strMeasure3: "1/2 cup",
+    strMeasure4: "1 tsp",
+    strMeasure5: "Few",
+    strMeasure6: "1/2"
+  }
+];
+
+function showCuratedRecipes(query) {
+  const grid = document.getElementById('recipeGrid');
+  const filtered = CURATED_RECIPES.filter(r =>
+    r.strMeal.toLowerCase().includes(query.toLowerCase()) ||
+    (r.strArea && r.strArea.toLowerCase().includes(query.toLowerCase()))
+  );
+  if (filtered.length > 0) {
+    displayRecipes(filtered);
+  } else {
+    displayRecipes(CURATED_RECIPES.slice(0, 6));
+  }
+}
+
+function displayRecipes(meals) {
+  const grid = document.getElementById('recipeGrid');
+  grid.innerHTML = '';
+  meals.forEach(meal => {
+    const card = document.createElement('div');
+    card.className = 'recipe-card';
+    card.innerHTML = `
+      <img src="${meal.strMealThumb || 'https://via.placeholder.com/300x200/F8E8EE/D4A0C0?text=🍽️'}" alt="${meal.strMeal}" onerror="this.src='https://via.placeholder.com/300x200/F8E8EE/D4A0C0?text=🍽️'" />
+      <div class="recipe-info">
+        <div class="name">${meal.strMeal}</div>
+        <div class="area">${meal.strArea || 'Healthy'}</div>
+      </div>
+    `;
+    card.onclick = () => showRecipeDetail(meal);
+    grid.appendChild(card);
+  });
+}
+
+function showRecipeDetail(meal) {
+  document.getElementById('modalTitle').textContent = meal.strMeal;
+  document.getElementById('modalImage').src = meal.strMealThumb || 'https://via.placeholder.com/600x300/F8E8EE/D4A0C0?text=🍽️';
+  document.getElementById('modalImage').onerror = function() {
+    this.src = 'https://via.placeholder.com/600x300/F8E8EE/D4A0C0?text=🍽️';
+  };
+
+  const ingredientsList = document.getElementById('modalIngredients');
+  ingredientsList.innerHTML = '';
+  for (let i = 1; i <= 20; i++) {
+    const ing = meal[`strIngredient${i}`];
+    const measure = meal[`strMeasure${i}`];
+    if (ing && ing.trim()) {
+      const li = document.createElement('li');
+      li.textContent = `${measure ? measure.trim() : ''} ${ing.trim()}`;
+      ingredientsList.appendChild(li);
+    }
+  }
+
+  document.getElementById('modalInstructions').textContent = meal.strInstructions || 'No instructions available.';
+
+  document.getElementById('recipeModal').classList.add('open');
+}
+
+function closeRecipeModal() {
+  document.getElementById('recipeModal').classList.remove('open');
+}
+
+// ===========================
+// PCOS TIPS
+// ===========================
+const PCOS_TIPS = [
+  { icon: '🌅', text: 'Start your day with warm water and sunlight — it helps regulate your circadian rhythm and hormones.' },
+  { icon: '🥚', text: 'Always include protein in breakfast. Eggs, paneer, or moong chilla keep your blood sugar stable.' },
+  { icon: '💧', text: 'Drink 2.5–3L water daily. PCOS makes you prone to bloating — water helps flush out toxins.' },
+  { icon: '🚶', text: 'Brisk walking for 40-60 minutes daily is one of the BEST exercises for PCOS weight loss.' },
+  { icon: '💪', text: 'Strength training 3x a week improves insulin sensitivity. Squats, bridges, and planks are great!' },
+  { icon: '🌙', text: 'Sleep before 11:30 PM. Poor sleep worsens PCOS symptoms by increasing cortisol.' },
+  { icon: '🍬', text: 'Cut added sugar. PCOS causes insulin resistance — sugar makes it worse. Choose fruits instead.' },
+  { icon: '🥦', text: 'Fill half your plate with vegetables. Fiber helps balance hormones and keeps you full.' },
+  { icon: '🧘', text: 'Manage stress. High cortisol worsens PCOS. Deep breathing, meditation, or journaling helps.' },
+  { icon: '💊', text: 'Take your Glyciphage/medication as prescribed. It helps manage insulin levels.' },
+  { icon: '📏', text: 'Track your measurements, not just weight. Waist size matters more for PCOS.' },
+  { icon: '🌸', text: 'Be patient. PCOS weight loss is slower — but consistent small steps add up to big results!' },
+];
+
+function renderTips() {
+  const container = document.getElementById('tipsList');
+  container.innerHTML = '';
+  PCOS_TIPS.forEach(tip => {
+    const div = document.createElement('div');
+    div.className = 'tip-item';
+    div.innerHTML = `<span class="tip-icon">${tip.icon}</span> ${tip.text}`;
+    container.appendChild(div);
+  });
+}
+
+// ===========================
+// CONFETTI
+// ===========================
+function triggerConfetti() {
+  const container = document.getElementById('confettiContainer');
+  const colors = ['#F8E8EE', '#E8D5F5', '#D4F0F0', '#FFF2D6', '#FDE2E4', '#D486B8', '#B8A0D4', '#A8D8A8'];
+
+  for (let i = 0; i < 40; i++) {
+    const confetti = document.createElement('div');
+    confetti.className = 'confetti';
+    confetti.style.left = Math.random() * 100 + '%';
+    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+    confetti.style.width = (Math.random() * 6 + 4) + 'px';
+    confetti.style.height = (Math.random() * 6 + 4) + 'px';
+    confetti.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+    container.appendChild(confetti);
+
+    setTimeout(() => confetti.remove(), 3000);
+  }
+}
+
+// ===========================
+// NAVIGATION
+// ===========================
+function setupNavigation() {
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      const sectionId = 'section-' + btn.dataset.section;
+      document.getElementById(sectionId).classList.add('active');
+    });
+  });
+}
+
+// ===========================
+// BUTTERFLIES BG
+// ===========================
+function createButterflies() {
+  const container = document.getElementById('butterfliesBg');
+  const butterflies = ['🦋', '🦋', '🦋', '🦋', '🦋'];
+  for (let i = 0; i < 8; i++) {
+    const b = document.createElement('div');
+    b.className = 'butterfly-bg';
+    b.textContent = butterflies[Math.floor(Math.random() * butterflies.length)];
+    b.style.left = Math.random() * 100 + '%';
+    b.style.top = Math.random() * 100 + '%';
+    b.style.fontSize = (Math.random() * 20 + 16) + 'px';
+    b.style.animationDuration = (Math.random() * 15 + 15) + 's';
+    b.style.animationDelay = (Math.random() * 10) + 's';
+    container.appendChild(b);
+  }
+}
+
+// ===========================
+// HTML ESCAPE
+// ===========================
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// ===========================
+// INIT
+// ===========================
+function init() {
+  createButterflies();
+  setupNavigation();
+  updateGreeting();
+  renderHabits();
+  renderWater();
+  renderWeight();
+  renderSteps();
+  renderStrength();
+  renderJournal();
+  renderTips();
+  renderTopics();
+  updateStreak();
+  updateDayCount();
+
+  // Load first affirmation
+  fetchAffirmation();
+
+  // Check if new day to reset steps/water
+  const state = getState();
+  const today = getToday();
+  if (state.lastActiveDate !== today) {
+    // Reset daily water and steps for new day (but keep habits from previous)
+    state.lastActiveDate = today;
+    saveState(state);
+  }
+
+  // Enter key for searches
+  document.getElementById('recipeSearch').addEventListener('keyup', (e) => {
+    if (e.key === 'Enter') searchRecipes();
+  });
+}
+
+// Start
+init();
+</script>
+
+</body>
+</html>
